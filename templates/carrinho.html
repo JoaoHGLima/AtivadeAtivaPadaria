@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<h2>Seu carrinho</h2>
+{% if itens %}
+<table>
+  <tr><th>Produto</th><th>Qtd</th><th>Subtotal</th><th></th></tr>
+  {% for i in itens %}
+  <tr>
+    <td>{{ i.produto.nome }}</td>
+    <td>{{ i.quantidade }}</td>
+    <td>R$ {{ i.subtotal }}</td>
+    <td>
+      <form method="post" action="{% url 'remover' i.produto.id %}">
+        {% csrf_token %}<button>Remover</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<h3>Total: R$ {{ total }}</h3>
+<a class="btn" href="{% url 'finalizar' %}">Finalizar pedido</a>
+{% else %}
+<p>Seu carrinho está vazio.</p>
+<a class="btn" href="{% url 'produtos' %}">Ver produtos</a>
+{% endif %}
+{% endblock %}

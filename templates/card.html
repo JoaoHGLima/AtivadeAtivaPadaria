@@ -1,0 +1,10 @@
+<div class="card">
+  <h4>{{ p.nome }}</h4>
+  <small>{{ p.categoria.nome }}</small>
+  <p>{{ p.descricao }}</p>
+  <strong>R$ {{ p.preco }}</strong>
+  <form method="post" action="{% url 'adicionar' p.id %}">
+    {% csrf_token %}
+    <button class="btn">Adicionar ao carrinho</button>
+  </form>
+</div>

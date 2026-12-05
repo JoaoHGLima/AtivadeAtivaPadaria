@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<h2>Finalizar pedido</h2>
+<p>Total: <strong>R$ {{ total }}</strong></p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn">Confirmar pedido</button>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<section class="hero">
+  <h2>Peça online e evite a fila!</h2>
+  <p>Escolha seus produtos, faça o pedido e retire na padaria ou receba em casa.</p>
+  <a class="btn" href="{% url 'produtos' %}">Ver produtos</a>
+</section>
+
+<h3>Destaques</h3>
+<div class="grid">
+  {% for p in destaques %}
+    {% include 'card.html' %}
+  {% empty %}
+    <p>Nenhum produto cadastrado ainda.</p>
+  {% endfor %}
+</div>
+{% endblock %}

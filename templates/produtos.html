@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<h2>Nossos produtos</h2>
+<div class="filtros">
+  <a href="{% url 'produtos' %}">Todos</a>
+  {% for c in categorias %}
+    <a href="?categoria={{ c.id }}">{{ c.nome }}</a>
+  {% endfor %}
+</div>
+<div class="grid">
+  {% for p in produtos %}
+    {% include 'card.html' %}
+  {% empty %}
+    <p>Nenhum produto encontrado.</p>
+  {% endfor %}
+</div>
+{% endblock %}

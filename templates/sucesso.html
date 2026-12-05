@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<h2>Pedido #{{ pedido.id }} realizado com sucesso!</h2>
+<p>Obrigado, {{ pedido.nome }}! Total: R$ {{ pedido.total }}</p>
+<p>Tipo: {{ pedido.get_tipo_display }}</p>
+<a class="btn" href="{% url 'home' %}">Voltar ao início</a>
+{% endblock %}
